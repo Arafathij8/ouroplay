@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111322">
+<meta name="description" content="OUROPLAY : jeux, quiz, humour et divertissement.">
+<title>OUROPLAY — Play. Discover. Enjoy.</title>
+<style>
+:root{--bg:#111322;--panel:#1d2137;--purple:#713bde;--blue:#278bff;--white:#fff;--muted:#aaaac2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);line-height:1.5}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 6%;background:#171a2c;border-bottom:1px solid #292d48}
+.logo{font-size:27px;font-weight:900;letter-spacing:.5px}.logo span{color:#9a69ff}
+nav a{color:#d8d5e8;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{text-align:center;padding:76px 20px 68px;background:linear-gradient(135deg,#211443,#172c55,#111322)}
+.hero h1{font-size:clamp(32px,7vw,54px);line-height:1.1;margin-bottom:16px}
+.hero h1 span{color:#a66aff}
+.hero p{color:#d0cce1;max-width:550px;margin:0 auto 25px}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--purple),var(--blue));color:white;border:0;border-radius:25px;padding:12px 23px;font-weight:bold;cursor:pointer;text-decoration:none}
+section{padding:38px 6%}
+.section-title{font-size:24px;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:var(--panel);border:1px solid #303653;border-radius:16px;padding:23px 17px;text-align:center}
+.emoji{font-size:39px;margin-bottom:9px}.card h3{margin-bottom:6px}.card p{color:var(--muted);font-size:14px;min-height:42px}
+.card button{margin-top:14px;background:var(--purple);border:0;color:white;padding:10px 18px;border-radius:20px;cursor:pointer}
+.activity{background:var(--panel);padding:23px;border-radius:16px;border:1px solid #303653}
+.stat{background:#111a31;border:1px solid #343c60;border-radius:12px;padding:10px 16px;min-width:82px;display:flex;flex-direction:column;align-items:center}.stat strong{font-size:24px;color:#b58aff}.stat small{font-size:12px;color:var(--muted)}
+.reflex-target{width:min(100%,260px);height:105px;border:0;border-radius:18px;background:#343a55;color:white;font-size:20px;font-weight:900;letter-spacing:1px;cursor:pointer;touch-action:manipulation}.reflex-target.waiting{background:#d97706}.reflex-target.ready{background:#16a34a;box-shadow:0 0 28px #16a34a66}.reflex-target:disabled{opacity:.85}
+#result{margin-top:14px;color:#c5a7ff;white-space:pre-line}
+#answerInput{display:none;margin-top:12px;padding:11px;border-radius:9px;border:1px solid #555;background:#111322;color:white;width:100%;max-width:260px}
+footer{text-align:center;padding:27px 15px;background:#171a2c;color:var(--muted);font-size:13px}
+@media(min-width:700px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:430px){header{padding:16px 5%}nav a{margin-left:9px;font-size:12px}.hero{padding:60px 18px}.cards{gap:10px}.card{padding:19px 10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">OURO<span>PLAY</span></div>
+  <nav><a href="#univers">Explorer</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Bienvenue sur <span>OUROPLAY</span></h1>
+    <p>Ton univers de divertissement commence ici. Joue, découvre et amuse-toi !</p>
+    <a class="btn" href="#univers">DÉCOUVRIR</a>
+  </section>
+  <section id="univers">
+    <h2 class="section-title">✨ Explore ton univers</h2>
+    <div class="cards">
+      <article class="card"><div class="emoji">🎮</div><h3>Jeux</h3><p>Teste un petit jeu et relève le défi.</p><button onclick="showActivity('game')">Jouer</button></article>
+      <article class="card"><div class="emoji">🧠</div><h3>Quiz</h3><p>Teste tes connaissances avec une question.</p><button onclick="showActivity('quiz')">Participer</button></article>
+      <article class="card"><div class="emoji">😂</div><h3>Humour</h3><p>Une petite pause pour rire.</p><button onclick="showActivity('fun')">Découvrir</button></article>
+      <article class="card"><div class="emoji">🏆</div><h3>Classement</h3><p>Découvre les meilleurs scores de cette session.</p><button onclick="showActivity('ranking')">Voir</button></article>
+    </div>
+  </section>
+  <section id="activities">
+    <h2 class="section-title">🚀 Activités</h2>
+    <div class="activity">
+      <h3 id="activityTitle">Bienvenue dans OUROPLAY</h3>
+      <p id="activityText">Choisis une rubrique pour commencer ton aventure.</p>
+      <input id="answerInput" type="number" min="1" max="5" placeholder="Entre un nombre de 1 à 5">
+      <div id="result" aria-live="polite"></div>
+      <div id="reflexBox" style="display:none;margin-top:18px">
+        <p id="reflexStatus" style="margin-bottom:14px;color:#d0cce1">Appuie sur Commencer, puis touche la cible dès qu'elle devient verte.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:12px 0">
+          <div class="stat"><strong id="reflexTime">15</strong><small>secondes</small></div>
+          <div class="stat"><strong id="reflexScore">0</strong><small>points</small></div>
+          <div class="stat"><strong id="reflexBest">0</strong><small>record</small></div>
+        </div>
+        <button id="reflexTarget" class="reflex-target" onclick="hitTarget()" disabled>PRÊT ?</button>
+      </div>
+      <button class="btn" id="actionButton" onclick="playActivity()" style="display:none;margin-top:14px">Commencer</button>
+    </div>
+  </section>
+</main>
+<footer><strong>OUROPLAY</strong><br>PLAY. DISCOVER. ENJOY.<br>© 2026 OUROPLAY</footer>
+<script>
+let currentActivity="", mysteryNumber=0, totalScore=0;
+let reflexScore=0, reflexBest=Number(localStorage.getItem("ouroplayReflexBest")||0);
+let reflexTime=15, reflexTimer=null, reflexDelay=null, targetReady=false, reflexRunning=false;
+const $=id=>document.getElementById(id);
+function showActivity(type){
+  currentActivity=type; stopReflex(); $("result").textContent=""; $("answerInput").style.display="none";
+  $("reflexBox").style.display=type==="game"?"block":"none";
+  $("actionButton").style.display="inline-block";
+  if(type==="game"){
+    $("activityTitle").textContent="⚡ Reflex Challenge";
+    $("activityText").textContent="Marque un maximum de points en 15 secondes. Attends que la cible devienne verte, puis touche-la vite !";
+    $("actionButton").textContent="Commencer le défi"; resetReflex();
+  }else if(type==="quiz"){
+    $("activityTitle").textContent="🧠 Quiz OUROPLAY";
+    $("activityText").textContent="Quelle est la capitale du Togo ? A) Lomé  B) Kara  C) Sokodé";
+    $("actionButton").textContent="Voir la réponse";
+  }else if(type==="fun"){
+    $("activityTitle").textContent="😂 Pause humour";
+    $("activityText").textContent="Pourquoi les ordinateurs sont-ils intelligents ?";
+    $("actionButton").textContent="Découvrir la réponse";
+  }else{
+    $("activityTitle").textContent="🏆 Classement de la session";
+    $("activityText").textContent="Ton score de quiz : "+totalScore+" point(s).";
+    $("actionButton").style.display="none";
+    $("result").textContent="Record Reflex Challenge sur cet appareil : "+reflexBest+" point(s). Le classement mondial viendra avec les comptes joueurs.";
+  }
+  $("activities").scrollIntoView({behavior:"smooth"});
+}
+function resetReflex(){reflexScore=0;reflexTime=15;targetReady=false;reflexRunning=false;$("reflexTime").textContent=15;$("reflexScore").textContent=0;$("reflexBest").textContent=reflexBest;$("reflexTarget").textContent="PRÊT ?";$("reflexTarget").className="reflex-target";$("reflexTarget").disabled=true;$("reflexStatus").textContent="Appuie sur Commencer, puis touche la cible dès qu'elle devient verte.";}
+function stopReflex(){clearInterval(reflexTimer);clearTimeout(reflexDelay);reflexRunning=false;targetReady=false;}
+function startReflex(){stopReflex();resetReflex();reflexRunning=true;$("actionButton").style.display="none";$("reflexStatus").textContent="C'est parti ! Attends le vert…";nextTarget();reflexTimer=setInterval(()=>{reflexTime--;$("reflexTime").textContent=reflexTime;if(reflexTime<=0)finishReflex();},1000);}
+function nextTarget(){if(!reflexRunning)return;targetReady=false;const b=$("reflexTarget");b.disabled=true;b.className="reflex-target waiting";b.textContent="ATTENDS…";reflexDelay=setTimeout(()=>{if(!reflexRunning)return;targetReady=true;b.disabled=false;b.className="reflex-target ready";b.textContent="TOUCHE !";$("reflexStatus").textContent="Maintenant !";},700+Math.random()*1500);}
+function hitTarget(){if(!reflexRunning)return;if(!targetReady){$("reflexStatus").textContent="Trop tôt ! Attends le vert.";return;}reflexScore++;$("reflexScore").textContent=reflexScore;targetReady=false;$("reflexStatus").textContent="Bien joué ! Prépare-toi…";nextTarget();}
+function finishReflex(){stopReflex();$("reflexTime").textContent=0;$("reflexTarget").disabled=true;$("reflexTarget").className="reflex-target";$("reflexTarget").textContent="TERMINÉ";$("reflexStatus").textContent="Défi terminé ! Ton score : "+reflexScore+" point(s).";if(reflexScore>reflexBest){reflexBest=reflexScore;localStorage.setItem("ouroplayReflexBest",reflexBest);$("reflexBest").textContent=reflexBest;$("result").textContent="🏆 Nouveau record personnel !";}else{$("result").textContent="Bien joué ! Essaie de battre ton record.";}$("actionButton").textContent="Rejouer";$("actionButton").style.display="inline-block";}
+function playActivity(){
+ if(currentActivity==="game"){startReflex();}
+ else if(currentActivity==="quiz"){totalScore++;$("result").textContent="✅ La bonne réponse est A) Lomé. +1 point !";$("actionButton").style.display="none";}
+ else if(currentActivity==="fun"){$("result").textContent="Parce qu'ils ont beaucoup de mémoire ! 😂";$("actionButton").style.display="none";}
+}
+</script>
+</body>
+</html>
