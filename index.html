@@ -52,7 +52,20 @@ footer{text-align:center;padding:30px;color:#8e96ad;border-top:1px solid #202641
   <p>Bienvenue sur OUROPLAY, ton univers de divertissement. Joue, teste tes connaissances et découvre de nouveaux défis.</p>
   <a class="btn" href="#games">DÉCOUVRIR OUROPLAY</a>
 </div>
+<section style="padding:35px 7%;background:#10162a;text-align:center">
+  <h2>👤 PROFIL JOUEUR</h2>
+  <p style="color:#aaa;margin:12px">Bienvenue dans la communauté OUROPLAY !</p>
 
+  <input id="playerName" type="text"
+    placeholder="Entre ton pseudo"
+    maxlength="20"
+    style="padding:13px;width:100%;max-width:300px;border-radius:8px;border:1px solid #555;background:#080b18;color:white">
+
+  <br>
+  <button class="action" onclick="saveProfile()">Enregistrer mon profil</button>
+
+  <p id="profileResult" style="color:#a78bfa;margin-top:15px"></p>
+</section>
 <section id="games">
   <h2 class="section-title">Explore OUROPLAY</h2>
   <p class="subtitle">Choisis ton expérience et relève le défi.</p>
@@ -154,6 +167,18 @@ function tapReaction(){
     document.getElementById("reactionResult").textContent=
       "Ton temps : "+score+" ms | Ton record : "+best+" ms";
   }
+}function saveProfile(){
+  const name=document.getElementById("playerName").value.trim();
+
+  if(name.length<3){
+    document.getElementById("profileResult").textContent="Choisis un pseudo d'au moins 3 caractères.";
+    return;
+  }
+
+  localStorage.setItem("ouroplay_player_name",name);
+
+  document.getElementById("profileResult").textContent=
+    "Bienvenue sur OUROPLAY, "+name+" ! 🎮";
 }
 function answer(choice){
   document.getElementById("quizResult").textContent=
@@ -163,6 +188,12 @@ function showJoke(){
   document.getElementById("jokeResult").textContent=
   "Parce que sinon ils tombent dans le bateau ! 😂";
 }
-</script>
+const savedName=localStorage.getItem("ouroplay_player_name");
+
+if(savedName){
+  document.getElementById("playerName").value=savedName;
+  document.getElementById("profileResult").textContent=
+    "Bon retour sur OUROPLAY, "+savedName+" ! 🎮";
+}</script>
 </body>
 </html>
