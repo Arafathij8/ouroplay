@@ -128,17 +128,31 @@ function startReaction(){
 }
 function tapReaction(){
   const b=document.getElementById("reaction");
+
   if(!waiting){
     document.getElementById("reactionResult").textContent="Appuie sur Commencer d'abord.";
   }else if(!ready){
-    clearTimeout(timer);waiting=false;
-    b.style.background="#dc2626";b.textContent="Trop tôt !";
+    clearTimeout(timer);
+    waiting=false;
+    b.style.background="#dc2626";
+    b.textContent="Trop tôt !";
     document.getElementById("reactionResult").textContent="Recommence et attends le vert.";
   }else{
     const score=Date.now()-startTime;
-    waiting=false;ready=false;
-    b.style.background="#272f48";b.textContent="BRAVO !";
-    document.getElementById("reactionResult").textContent="Ton temps : "+score+" ms";
+    waiting=false;
+    ready=false;
+    b.style.background="#272f48";
+    b.textContent="BRAVO !";
+
+    let best=Number(localStorage.getItem("ouroplay_best_reaction")||0);
+
+    if(best===0 || score<best){
+      best=score;
+      localStorage.setItem("ouroplay_best_reaction",best);
+    }
+
+    document.getElementById("reactionResult").textContent=
+      "Ton temps : "+score+" ms | Ton record : "+best+" ms";
   }
 }
 function answer(choice){
